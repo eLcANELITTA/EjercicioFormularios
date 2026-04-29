@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Examen Final - Formulario Pedido</title>
+    <style>
+        /* Estilos básicos para que quede presentable */
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .campo { margin-bottom: 20px; }
+        /* El h3 de error lo ponemos en rojo para que destaque */
+        #mensajeError { color: red; }
+    </style>
+    <script type="text/javascript">
+        // FUNCIÓN 1: CAMBIAR LA IMAGEN 
+        function cambiarImagen() {
+            var producto = document.getElementById("producto").value;
+            var imagen = document.getElementById("imagenProducto");
+
+            if (producto == "ordenador") {
+                imagen.src = "ordenador.png"; 
+            } else if (producto == "portatil") {
+                imagen.src = "portatil.jpg";
+            } else if (producto == "tablet") {
+                imagen.src = "tablet.jpg";
+            } else {
+                // Si vuelve a "Elija producto"
+                imagen.src = "elegir.jpg";
+            }
+        }
+
+        // FUNCIÓN 2: VALIDAR EL FORMULARIO
+        function validarPedido() {
+            // Agarrar los elementos
+            var usuario = document.getElementById("usuario");
+            var producto = document.getElementById("producto");
+            var condiciones = document.getElementById("condiciones");
+            var errorH3 = document.getElementById("mensajeError");
+
+            errorH3.innerHTML = "";
+
+            // 1. Validar el Usuario (longitud menor que 5)
+            if (usuario.value.length < 5) {
+                errorH3.innerHTML = "Error: El nombre de usuario debe tener al menos 5 caracteres.";
+                usuario.focus(); 
+                return false;
+            }
+
+            // 2. Validar el Producto para que no sea la opción por defecto
+            if (producto.value == "nada") {
+                errorH3.innerHTML = "Error: Debe elegir un producto válido.";
+                producto.focus();
+                return false;
+            }
+
+            // 3. Validar el Checkbox 
+            if (condiciones.checked == false) {
+                errorH3.innerHTML = "Error: Debe leer y aceptar las condiciones.";
+                condiciones.focus();
+                return false;
+            }
+
+            // Si todo está correcto
+            errorH3.innerHTML = "¡Pedido realizado con éxito!";
+            errorH3.style.color = "green"; // Lo ponemos verde para celebrar
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+    <h1>Pedido</h1>
+
+    <form onsubmit="return validarPedido()">
+        
+        <div class="campo">
+            <label for="usuario">Usuario: </label>
+            <input type="text" id="usuario" name="usuario">
+        </div>
+
+        <div class="campo">
+            <label for="producto">Producto: </label>
+            <select id="producto" name="producto" onchange="cambiarImagen()">
+                <option value="nada">Elija producto</option>
+                <option value="ordenador">Ordenador</option>
+                <option value="portatil">Portátil</option>
+                <option value="tablet">Tablet</option>
+            </select>
+        </div>
+
+        <div class="campo">
+            <img id="imagenProducto" src="elegir.jpg" width="200" height="200" alt="Imagen del producto">
+        </div>
+
+        <div class="campo">
+            <input type="checkbox" id="condiciones" name="condiciones">
+            <label for="condiciones">He leído y acepto las condiciones</label>
+        </div>
+
+        <div class="campo">
+            <input type="submit" value="Enviar Pedido">
+        </div>
+
+    </form>
+
+    <h3 id="mensajeError"></h3>
+
+</body>
+</html>
